@@ -1,0 +1,24 @@
+name: Unit Tests
+run-name: ${{ github.ref_name }} unit tests 🧪
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    name: Core unit tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S tests -B build_tests -DCMAKE_BUILD_TYPE=Debug
+      - name: Build
+        run: cmake --build build_tests --config Debug
+      - name: Test
+        run: ctest --test-dir build_tests -C Debug --output-on-failure
