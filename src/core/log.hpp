@@ -18,9 +18,16 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #pragma once
 
-/* Logging for the core layer without depending on libobs headers. */
+/*
+ * Logging for the core layer without depending on libobs headers.
+ *
+ * obs_log() is implemented by the template's plugin-support.c (and by a stub
+ * in the unit tests). It is declared here instead of including
+ * plugin-support.h, whose blogva() declaration conflicts with libobs' own
+ * (dllimport) declaration on MSVC when included first.
+ */
 
-#include <plugin-support.h>
+extern "C" void obs_log(int log_level, const char *format, ...);
 
 namespace obsbot {
 

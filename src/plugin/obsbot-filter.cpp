@@ -413,19 +413,19 @@ obs_properties_t *filterProperties(void *data)
 	obs_properties_add_text(props, "status", status.c_str(), OBS_TEXT_INFO);
 
 	obs_properties_t *ptz = obs_properties_create();
-	obs_properties_add_button(ptz, "pan_left", T("OBSBOT.Button.PanLeft"), onButton<doPanLeft>);
-	obs_properties_add_button(ptz, "pan_right", T("OBSBOT.Button.PanRight"), onButton<doPanRight>);
-	obs_properties_add_button(ptz, "tilt_up", T("OBSBOT.Button.TiltUp"), onButton<doTiltUp>);
-	obs_properties_add_button(ptz, "tilt_down", T("OBSBOT.Button.TiltDown"), onButton<doTiltDown>);
-	obs_properties_add_button(ptz, "home", T("OBSBOT.Button.Home"), onButton<doHome>);
-	obs_properties_add_button(ptz, "zoom_in", T("OBSBOT.Button.ZoomIn"), onButton<doZoomIn>);
-	obs_properties_add_button(ptz, "zoom_out", T("OBSBOT.Button.ZoomOut"), onButton<doZoomOut>);
+	obs_properties_add_button2(ptz, "pan_left", T("OBSBOT.Button.PanLeft"), onButton<doPanLeft>, f);
+	obs_properties_add_button2(ptz, "pan_right", T("OBSBOT.Button.PanRight"), onButton<doPanRight>, f);
+	obs_properties_add_button2(ptz, "tilt_up", T("OBSBOT.Button.TiltUp"), onButton<doTiltUp>, f);
+	obs_properties_add_button2(ptz, "tilt_down", T("OBSBOT.Button.TiltDown"), onButton<doTiltDown>, f);
+	obs_properties_add_button2(ptz, "home", T("OBSBOT.Button.Home"), onButton<doHome>, f);
+	obs_properties_add_button2(ptz, "zoom_in", T("OBSBOT.Button.ZoomIn"), onButton<doZoomIn>, f);
+	obs_properties_add_button2(ptz, "zoom_out", T("OBSBOT.Button.ZoomOut"), onButton<doZoomOut>, f);
 	obs_properties_add_group(props, "ptz_group", T("OBSBOT.Group.PanTiltZoom"), OBS_GROUP_NORMAL, ptz);
 
 	obs_properties_t *ai = obs_properties_create();
-	obs_properties_add_button(ai, "tracking_on", T("OBSBOT.Button.TrackingOn"), onButton<doTrackingOn>);
-	obs_properties_add_button(ai, "tracking_off", T("OBSBOT.Button.TrackingOff"), onButton<doTrackingOff>);
-	obs_properties_add_button(ai, "privacy", T("OBSBOT.Button.PrivacyToggle"), onButton<doPrivacy>);
+	obs_properties_add_button2(ai, "tracking_on", T("OBSBOT.Button.TrackingOn"), onButton<doTrackingOn>, f);
+	obs_properties_add_button2(ai, "tracking_off", T("OBSBOT.Button.TrackingOff"), onButton<doTrackingOff>, f);
+	obs_properties_add_button2(ai, "privacy", T("OBSBOT.Button.PrivacyToggle"), onButton<doPrivacy>, f);
 	obs_properties_add_group(props, "ai_group", T("OBSBOT.Group.Camera"), OBS_GROUP_NORMAL, ai);
 
 	obs_properties_t *presets = obs_properties_create();
@@ -443,8 +443,9 @@ obs_properties_t *filterProperties(void *data)
 			snprintf(label, sizeof(label), "%d (%s)", i + 1, T("OBSBOT.Preset.Empty"));
 		obs_property_list_add_int(list, label, i);
 	}
-	obs_properties_add_button(presets, "preset_recall", T("OBSBOT.Button.PresetRecall"), onButton<doRecallPreset>);
-	obs_properties_add_button(presets, "preset_save", T("OBSBOT.Button.PresetSave"), onButton<doSavePreset>);
+	obs_properties_add_button2(presets, "preset_recall", T("OBSBOT.Button.PresetRecall"), onButton<doRecallPreset>,
+				   f);
+	obs_properties_add_button2(presets, "preset_save", T("OBSBOT.Button.PresetSave"), onButton<doSavePreset>, f);
 	obs_properties_add_group(props, "preset_group", T("OBSBOT.Group.Presets"), OBS_GROUP_NORMAL, presets);
 
 	obs_properties_add_text(props, "hint", T("OBSBOT.Filter.Hint"), OBS_TEXT_INFO);
