@@ -6,6 +6,10 @@ It works with **several cameras connected at the same time**. Each camera is con
 
 > Unofficial project. Not affiliated with or endorsed by OBSBOT / Remo Tech. "OBSBOT" is their trademark.
 
+![OBSBOT Control dock with two cameras](docs/images/dock.png)
+
+**Requirements:** OBS Studio 30 or newer (64-bit) on Windows 10/11, macOS 12+ or Linux.
+
 ## Features
 
 - **OBSBOT Control dock** (Docks → OBSBOT Control):
@@ -33,7 +37,7 @@ It works with **several cameras connected at the same time**. Each camera is con
 Download the build for your system:
 
 - **Releases**, once the repository has them.
-- **The Actions tab**: open the latest successful *Push* run, then download the artifact under *Artifacts*.
+- **The Actions tab**: open the latest successful *Push* run, then download the artifact under *Artifacts*. GitHub wraps each artifact in a zip, so unzip the download first to get the files below.
 
 ### Windows
 
